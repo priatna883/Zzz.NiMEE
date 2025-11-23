@@ -1,0 +1,269 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Tambahkan box-sizing */
+}
+
+body{
+    min-height: 100vh;
+    font-family: "Poppins", sans-serif;
+    /* Hapus font-style italic global, gunakan saat perlu saja */
+    background-color: #0F172A; /* dark background */
+    color: #F8FAFC; /* teks utama */
+}
+
+/* === STYLING NAVIGASI (Sama seperti sebelumnya) === */
+nav{
+    background-color: #1E293B; /* navbar gelap */
+    box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+}
+
+nav ul{
+    width: 100%;
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative; 
+    height: 60px;
+}
+
+nav li{
+    height: 60px;
+    justify-content: center;
+    display: flex;
+    align-items: center;
+}
+
+nav a{
+    position: relative;
+    height: 100%;
+    padding: 0 30px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    color: #F8FAFC;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background-color: #3B82F6; /* biru neon */
+    color: #fff;
+}
+
+nav .hideOnMobile{
+    position: relative;
+}
+
+nav .hideOnMobile::after {
+    content: '';
+    position: absolute;
+    left: 30px;
+    bottom: 10px;
+    width: 0;
+    height: 2px;
+    background-color: #ffea00;
+    transition: width 0.3s ease-in-out;
+}
+
+nav .hideOnMobile:hover::after, nav .hideOnMobile a.active::after{
+    width: calc(100% - 60px);
+}
+
+nav li:first-child {
+    position: absolute;
+    left: 0px; 
+    top: 0;
+    margin-right: 0;
+}
+
+.img{
+    width: 100px;
+    height: 100px;
+    position: relative;
+    bottom: 3px;
+    left: 0px; 
+}
+/* === AKHIR STYLING NAVIGASI === */
+
+
+/* === STYLING BARU BAGIAN HISTORY === */
+
+.history-section {
+    max-width: 1400px; /* Batasi lebar konten */
+    margin: 20px auto; /* Beri jarak atas/bawah dan tengahkan */
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.history-section h2 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: #F8FAFC;
+    font-style: italic; /* Terapkan italic di sini saja */
+    padding-bottom: 10px;
+    border-bottom: 2px solid #3B82F6;
+    display: inline-block;
+}
+
+/* Mengubah dari flex horizontal scroll menjadi Grid */
+.history-grid {
+    display: grid;
+    /* Grid responsif: 
+       - Minimal 240px per kartu
+       - Maksimal 1fr (lebar penuh dibagi rata)
+       - auto-fill: Isi sebanyak mungkin kartu per baris
+    */
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px; /* Jarak antar kartu */
+}
+
+/* Pesan jika history kosong */
+.empty-history {
+    color: #94a3b8; /* Teks abu-abu */
+    font-size: 18px;
+    text-align: center;
+    grid-column: 1 / -1; /* Ambil 1 baris penuh */
+    padding: 40px;
+    font-style: italic;
+}
+
+
+/* === STYLING BARU KARTU HISTORY === */
+.history-card {
+    background: #1E293B; /* Warna background card (konsisten) */
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    cursor: pointer;
+}
+
+.history-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3); /* Shadow biru neon */
+}
+
+/* Penampung thumbnail */
+.card-thumbnail {
+    position: relative;
+    width: 100%;
+    /* Gunakan aspect-ratio 16:9 untuk video */
+    aspect-ratio: 16 / 9; 
+    background-color: #0F172A; /* Fallback jika img rusak */
+}
+
+.card-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Penuhi thumbnail */
+    display: block;
+    transition: filter 0.2s ease;
+}
+
+/* Overlay saat hover */
+.card-thumbnail .play-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    color: white;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.history-card:hover .play-overlay {
+    opacity: 1;
+}
+
+.history-card:hover .card-thumbnail img {
+    filter: blur(2px) brightness(0.8);
+}
+
+/* Durasi progres di pojok kanan bawah */
+.card-duration {
+    position: absolute;
+    bottom: 5px;
+    right: 8px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* Info di bawah thumbnail */
+.history-card .info {
+    padding: 12px;
+}
+
+.history-card .title {
+    font-size: 16px;
+    font-weight: 600; /* Sedikit lebih tebal */
+    color: #F8FAFC;
+    margin-bottom: 4px;
+    
+    /* Cegah judul jadi 2 baris (jika terlalu panjang, beri titik-titik) */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-style: italic; /* Italic untuk judul */
+}
+
+.history-card .episode {
+    font-size: 14px;
+    font-weight: 400;
+    color: #94a3b8; /* Warna abu-abu */
+    margin-bottom: 8px;
+    
+    /* Cegah episode jadi 2 baris */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.history-card .relative-time {
+    font-size: 12px;
+    color: #64748b; /* Warna abu-abu lebih gelap */
+    font-weight: 500;
+}
+
+/* Media Query untuk layar kecil */
+@media (max-width: 600px) {
+    .history-section {
+        padding: 10px;
+    }
+    
+    .history-section h2 {
+        font-size: 22px;
+    }
+    
+    /* Ubah grid jadi 2 kolom di HP */
+    .history-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 10px;
+    }
+
+    .history-card .info {
+        padding: 8px;
+    }
+
+    .history-card .title {
+        font-size: 14px;
+    }
+    
+    .history-card .episode {
+        font-size: 12px;
+    }
+}

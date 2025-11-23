@@ -1,0 +1,516 @@
+/* takopi_eps1.css - KODE FINAL */
+
+/* Reset dan Box Sizing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Variabel Warna dan Bentuk */
+:root {
+    --bg-main: #0F172A; /* Background utama body (Dark Slate Blue) */
+    --bg-content: #1e293b; /* Background konten utama */
+    --text-primary: #f8fafc; /* Teks Putih */
+    --text-secondary: #94a3b8; /* Teks Abu-abu Biru */
+    --color-accent: #eab308; /* Kuning Cerah INTENSE (Amber) untuk Like/Bookmark/Dislike */
+    --color-subscribe: #ef4444; /* Merah Cerah */
+    --border-radius-xl: 9999px; 
+    --border-radius-lg: 12px;
+}
+
+body {
+    background: var(--bg-main);
+    color: var(--text-primary);
+    font-family: 'Roboto', 'Arial', sans-serif;
+    line-height: 1.6;
+}
+
+/* --- PERBAIKAN UTAMA LAYOUT 2 KOLOM --- */
+.main-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 24px;
+    display: flex; /* Mengaktifkan Flexbox untuk 2 kolom */
+    gap: 24px; 
+}
+
+/* Kolom Kiri: Konten Video Utama */
+.video-main-content {
+    flex: 1; 
+    max-width: 900px; 
+    min-width: 0;
+}
+
+/* Kolom Kanan: Rekomendasi */
+.recommendations {
+    width: 380px; 
+    flex-shrink: 0; 
+}
+/* ------------------------------------- */
+
+
+/* Tombol Kembali */
+.back-btn {
+    display: inline-block;
+    margin-bottom: 16px;
+    color: var(--color-accent);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    padding: 8px 16px;
+    background: transparent; 
+    border: 2px solid var(--color-accent);
+    border-radius: var(--border-radius-xl);
+    transition: 0.3s;
+}
+.back-btn:hover {
+    color: var(--bg-main);
+    background: var(--color-accent);
+}
+
+/* Video Player */
+.video-wrapper {
+    margin-bottom: 16px;
+}
+
+.video-player {
+    width: 100%;
+    border-radius: var(--border-radius-lg);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+
+/* Detail Video (Judul, Aksi, Deskripsi) */
+.video-details {
+    padding-bottom: 20px;
+    border-bottom: 1px solid #303030;
+}
+
+.video-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.video-info-and-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap; 
+    margin-bottom: 16px;
+}
+
+
+/* Tombol Aksi - Rating & Bookmark */
+.action-buttons {
+    display: flex;
+    align-items: center;
+}
+
+.rating-buttons {
+    display: flex;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--border-radius-xl);
+    overflow: hidden;
+}
+
+.rating-buttons button {
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    padding: 10px 16px; 
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.2s;
+}
+
+.rating-buttons .separator {
+    color: var(--text-secondary);
+    padding: 0;
+    font-size: 20px;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    border-left: 1px solid rgba(255, 255, 255, 0.2); 
+    margin: 4px 0;
+}
+
+.action-buttons i {
+    font-size: 18px;
+}
+
+/* Deskripsi Box */
+.description-box {
+    background: var(--bg-content);
+    padding: 12px;
+    border-radius: var(--border-radius-lg);
+    margin-top: 16px;
+    font-size: 14px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.description-meta {
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.deskripsi-text {
+    color: var(--text-primary);
+    max-height: 40px; 
+    overflow: hidden;
+}
+
+.read-more {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* === GAYA REKOMENDASI DAN THUMBNAIL (DIPERKUAT) === */
+
+.recommendation-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+}
+
+.rec-item {
+    display: flex; 
+    align-items: flex-start;
+    gap: 8px; 
+    margin-bottom: 12px;
+    text-decoration: none;
+    color: var(--text-primary);
+    transition: background-color 0.1s;
+    padding: 4px;
+    border-radius: 6px;
+}
+
+.rec-item:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.rec-item .rec-thumbnail-wrapper {
+    position: relative;
+    flex-shrink: 0;
+    width: 168px !important; 
+    height: 94px !important; 
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.rec-item .rec-thumbnail {
+    width: 100% !important; 
+    height: 100% !important;
+    object-fit: cover; 
+}
+
+.rec-duration {
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    font-size: 11px;
+    padding: 2px 4px;
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+.rec-info {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.rec-title {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2; 
+    line-clamp: 2; 
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 2px;
+}
+
+.rec-channel, .rec-views {
+    color: var(--text-secondary);
+    font-size: 12px;
+    margin-top: 1px;
+}
+
+/* Gaya Tombol Aktif (Like/Bookmark) */
+.rating-buttons button.active {
+    background: var(--color-accent); /* Kuning */
+    color: var(--bg-main); /* Teks Gelap */
+}
+
+/* MEDIA QUERIES untuk responsifitas */
+@media (max-width: 1200px) {
+    .main-container {
+        flex-direction: column; 
+    }
+    .video-main-content {
+        max-width: 100%;
+    }
+    .recommendations {
+        width: 100%;
+        margin-top: 24px;
+    }
+}
+
+@media (max-width: 600px) {
+    .main-container {
+        padding: 12px;
+    }
+    .video-title {
+        font-size: 20px;
+    }
+    .rec-item .rec-thumbnail-wrapper {
+        width: 120px !important;
+        height: 67px !important;
+    }
+}
+
+/* ============================================================
+=== BAGIAN KOMENTAR (GAYA YOUTUBE) ===
+============================================================
+*/
+
+.comment-section {
+    margin-top: 24px;
+}
+
+.comment-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+}
+
+.comment-count-text {
+    font-size: 16px;
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+/* === BAGIAN INPUT KOMENTAR === */
+.comment-form {
+    display: flex;
+    align-items: flex-start; /* Avatar & input sejajar di atas */
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.comment-form-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.comment-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #606060; /* Garis bawah tipis */
+    color: var(--text-primary);
+    font-size: 14px;
+    padding: 10px 0; /* Padding vertikal agar lebih tinggi */
+    outline: none;
+    transition: border-bottom-color 0.3s;
+    line-height: 1.5;
+}
+.comment-input:focus {
+    border-bottom-color: var(--text-primary);
+}
+.comment-input:disabled {
+    cursor: not-allowed;
+    color: #606060;
+}
+
+
+/* === BAGIAN DAFTAR KOMENTAR === */
+.comments-list {
+    margin-top: 20px;
+}
+
+.comment-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px; /* Jarak antara avatar dan badan komentar */
+    
+    /* Jarak antar komentar */
+    margin-bottom: 24px; 
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.comment-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.comment-avatar img {
+    width: 40px; /* Ukuran avatar */
+    height: 40px;
+    border-radius: 50%; /* Bulat */
+    object-fit: cover;
+}
+
+.comment-body {
+    flex: 1;
+}
+
+.comment-header {
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Jarak antara username dan timestamp */
+    margin-bottom: 4px; /* Jarak ke teks komentar */
+}
+
+.username {
+    font-weight: 600; /* Bold */
+    color: var(--text-primary); /* Putih */
+    font-size: 13px;
+}
+
+.timestamp {
+    font-size: 12px;
+    color: var(--text-secondary); /* Abu-abu */
+}
+
+.comment-text {
+    font-size: 14px;
+    color: var(--text-primary);
+    line-height: 1.5;
+    /* Agar spasi dan baris baru di komentar tetap tampil */
+    white-space: pre-wrap; 
+}
+
+/* === STYLING BARU UNTUK BALASAN === */
+
+.comment-actions {
+    margin-top: 8px;
+}
+
+/* DIUBAH: Menyamakan style tombol "Balas" */
+.reply-btn {
+    background-color: transparent;
+    border: none;
+    color: #3ea6ff; /* Warna biru ala YouTube */
+    cursor: pointer;
+    font-size: 14px; /* Samakan font size */
+    font-weight: 600; /* Samakan font weight */
+    padding: 8px 12px; /* Samakan padding */
+    border-radius: 18px; /* Samakan radius */
+    transition: background-color 0.2s;
+}
+
+.reply-btn:hover {
+    background-color: rgba(62, 166, 255, 0.1); /* Samakan hover */
+}
+
+.reply-btn:disabled {
+    color: #606060;
+    cursor: not-allowed;
+}
+
+/* Kontainer untuk balasan-balasan */
+.replies-container {
+    margin-top: 16px;
+    /* Ini akan menggeser balasan ke kanan (sejajar dengan avatar + gap) */
+    padding-left: 55px; 
+    border-left: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Mengubah style avatar dan item balasan */
+.comment-item.is-reply .comment-avatar img {
+    width: 28px; /* Avatar balasan lebih kecil */
+    height: 28px;
+}
+.comment-item.is-reply {
+    gap: 10px; /* Jarak avatar balasan lebih kecil */
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: none; /* Balasan tidak perlu garis bawah */
+}
+
+/* Form input balasan */
+.reply-form-container {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 10px;
+    /* Sejajarkan dengan kontainer balasan */
+    padding-left: 55px; 
+}
+
+.comment-form-avatar.is-reply {
+    width: 28px;
+    height: 28px;
+}
+
+.comment-input.is-reply {
+    font-size: 13px;
+    padding: 8px 0;
+}
+
+.submit-reply-btn {
+    background-color: var(--color-accent);
+    color: var(--bg-main);
+    border: none;
+    border-radius: 15px;
+    padding: 8px 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.submit-reply-btn:hover {
+    opacity: 0.9;
+}
+
+/* === STYLING BARU UNTUK TOMBOL "LIHAT BALASAN" === */
+
+.replies-toggle {
+    margin-top: 10px;
+    padding-left: 55px; /* Menyejajarkan dengan kontainer balasan */
+}
+
+.view-replies-btn {
+    background-color: transparent;
+    border: none;
+    color: #3ea6ff; /* Warna biru ala YouTube */
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background-color 0.2s;
+}
+
+.view-replies-btn:hover {
+    background-color: rgba(62, 166, 255, 0.1);
+}
+
+.view-replies-btn i {
+    transition: transform 0.2s ease-in-out;
+}
+
+/* Style saat balasan terbuka (ditambahkan oleh JS) */
+.view-replies-btn.open i {
+    transform: rotate(180deg);
+}

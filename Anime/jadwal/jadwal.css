@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    min-height: 100vh;
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-style: italic;
+    background-color: #0F172A; /* dark background */
+    color: #F8FAFC; /* teks utama */
+}
+
+nav{
+    background-color: #1E293B; /* navbar gelap */
+    box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+}
+
+nav ul{
+    width: 100%;
+    list-style: none;
+    display: flex;
+    /* 1. DIUBAH: Item teks akan di-center */
+    justify-content: center;
+    align-items: center;
+    /* 2. DIUBAH: Tambahkan position relative */
+    position: relative; 
+    height: 60px; /* Tentukan tinggi agar logo absolute bekerja */
+}
+
+nav li{
+    height: 60px;
+    justify-content: center;
+    display: flex;
+    align-items: center;
+}
+
+nav a{
+    position: relative;
+    height: 100%;
+    padding: 0 30px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    color: #F8FAFC;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background-color: #3B82F6; /* biru neon */
+    color: #fff;
+}
+
+nav .hideOnMobile{
+    position: relative;
+}
+
+nav .hideOnMobile::after {
+    content: '';
+    position: absolute;
+    left: 30px;
+    bottom: 10px;
+    width: 0;
+    height: 2px;
+    background-color: #ffea00;
+    transition: width 0.3s ease-in-out;
+}
+
+nav .hideOnMobile:hover::after, nav .hideOnMobile a.active::after{
+    width: calc(100% - 60px);
+}
+
+/* 3. DIUBAH: Aturan untuk logo di kiri */
+nav li:first-child {
+    position: absolute;
+    left: 0px; /* Posisikan di paling kiri */
+    top: 0;
+    /* Hapus margin-right jika ada */
+    margin-right: 0;
+}
+
+.img{
+    width: 100px;
+    height: 100px;
+    position: relative;
+    bottom: 3px;
+    /* 4. DIUBAH: Atur 'left' agar pas di dalam 'li' */
+    left: 0px; 
+}
+
+table {
+font-family: arial, sans-serif;
+border-collapse: collapse;
+width: 100%;
+}
+
+td, th {
+border: 1px solid #dddddd;
+text-align: center;
+padding: 8px;
+}
