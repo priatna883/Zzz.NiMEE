@@ -34,8 +34,9 @@ try {
     $stmt = $conn->prepare("INSERT INTO komentar (id_pengguna, id_anime, teks_komentar, id_balasan_ke) VALUES (?, ?, ?, ?)");
     $stmt->execute([$id_pengguna, $id_anime, $komentar, $parent_id]);
 
-$new_comment_id = $conn->lastInsertId();
+    $new_comment_id = $conn->lastInsertId();
 
+    // DIUBAH: Mengambil 'id_balasan_ke' dan menamainya 'parent_id' agar JS bisa membacanya
     $stmt_fetch = $conn->prepare("
         SELECT k.id_komentar, k.teks_komentar, k.waktu_posting, r.username, r.foto_profil, k.id_balasan_ke AS parent_id
         FROM komentar k
@@ -43,19 +44,17 @@ $new_comment_id = $conn->lastInsertId();
         WHERE k.id_komentar = ?
     ");
     $stmt_fetch->execute([$new_comment_id]);
-    $new_comment = $stmt_fetch->fetch(PDO::FETCH_ASSOC);
+    $new_comment = $stmt_fetch->fetch();
 
-    // --- TAMBAHAN LOGIKA AGAR FOTO TIDAK PECAH ---
-    if (empty($new_comment['foto_profil']) || !file_exists("uploads/" . $new_comment['foto_profil'])) {
-        // Jika foto kosong/tidak ada, kirim URL avatar huruf
-        $new_comment['foto_profil_url'] = "https://ui-avatars.com/api/?name=" . urlencode($new_comment['username']) . "&background=random&color=fff";
-    } else {
-        // Jika ada, kirim path foto asli
-        $new_comment['foto_profil_url'] = "uploads/" . $new_comment['foto_profil'];
+    if (empty($new_comment['foto_profil'])) {
+        $new_comment['foto_profil'] = 'default_avatar.png';
     }
-    // ---------------------------------------------
 
-    echo json_encode(['success' => true, 'data' => $new_comment]);
+    echo json_encode([
+        'success' => true,
+        'message' => 'Komentar berhasil diposting.',
+        'comment_data' => $new_comment
+    ]);
 } catch (PDOException $e) {
     http_response_code(500);
     echo json_encode(['success' => false, 'message' => 'Kesalahan Database: ' . $e->getMessage()]);
