@@ -3,7 +3,7 @@
 *{
     margin: 0;
     padding: 0;
-    box-sizing: border-box; /* Penting agar padding tidak melebarkan elemen */
+    box-sizing: border-box;
 }
 
 body{
@@ -11,12 +11,12 @@ body{
     font-family: "Poppins", sans-serif;
     font-weight: 700;
     font-style: italic;
-    background-color: #0F172A; /* dark background */
-    color: #F8FAFC; /* teks utama */
+    background-color: #0F172A;
+    color: #F8FAFC;
 }
 
 nav{
-    background-color: #1E293B; /* navbar gelap */
+    background-color: #1E293B;
     box-shadow: 0 2px 6px rgba(0,0,0,0.5);
 }
 
@@ -24,7 +24,7 @@ nav ul{
     width: 100%;
     list-style: none;
     display: flex;
-    justify-content: center;
+    justify-content: center; /* UBAH KE SINI: Agar menu di tengah */
     align-items: center;
     position: relative; 
     height: 60px;
@@ -50,7 +50,7 @@ nav a{
 }
 
 nav a:hover {
-    background-color: #3B82F6; /* biru neon */
+    background-color: #3B82F6;
     color: #fff;
 }
 
@@ -73,6 +73,7 @@ nav .hideOnMobile:hover::after, nav .hideOnMobile a.active::after{
     width: calc(100% - 60px);
 }
 
+/* Ini membuat LOGO tetap di kiri meskipun menu di tengah */
 nav li:first-child {
     position: absolute;
     left: 0px; 
@@ -100,7 +101,6 @@ nav li:first-child {
     align-items: center;
     justify-content: center;
     padding: 20px;
-    /* box-sizing sudah diatur di selector universal (*) */
 }
 
 .profile-box {
@@ -186,7 +186,7 @@ input[type="file"] {
     font-weight: 400;
     font-style: normal;
     margin-top: -5px;
-    word-break: break-all; /* Agar nama file panjang turun ke bawah */
+    word-break: break-all;
 }
 
 .btn-save {
@@ -220,7 +220,7 @@ input[type="file"] {
 .msg {
     padding: 10px 15px;
     border-radius: 8px;
-    margin-bottom: 15px; /* Sedikit jarak ke form */
+    margin-bottom: 15px;
     font-size: 14px;
     font-weight: 500;
     font-style: normal;
@@ -236,5 +236,33 @@ input[type="file"] {
     background: #ef444433;
     color: #fca5a5;
     border: 1px solid #ef4444;
-    
+}
+
+/* --- BAGIAN RESPONSIF (MOBILE) --- */
+@media screen and (max-width: 768px) {
+    nav .hideOnMobile {
+        display: none;
+    }
+    nav ul {
+        justify-content: center; /* Logo di tengah saat HP */
+        padding: 0;
+    }
+    .profile-container {
+        padding: 15px;
+        min-height: calc(100vh - 60px);
+        justify-content: flex-start;
+        padding-top: 40px; 
+    }
+    .profile-box {
+        padding: 25px 20px;
+        width: 100%;
+        max-width: 100%;
+    }
+    .profile-username {
+        font-size: 22px; 
+    }
+    .profile-img {
+        width: 120px;
+        height: 120px;
+    }
 }

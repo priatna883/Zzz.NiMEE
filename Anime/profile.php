@@ -44,12 +44,15 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_FILES['foto'])) {
 $stmt = $koneksi->prepare("SELECT username, foto_profil FROM register WHERE id = ?");
 $stmt->execute([$user_id]);
 $user = $stmt->fetch();
-$foto = $user['foto_profil'] ? $user['foto_profil'] : 'default_avatar.png';
-// Path foto yang aman, periksa jika default_avatar.png ada di folder uploads
-$foto_path = "uploads/" . htmlspecialchars($foto);
-if ($foto === 'default_avatar.png' && !file_exists($foto_path)) {
-    // Jika default_avatar.png TIDAK ada di 'uploads', asumsikan di path lain (opsional)
-    // Untuk saat ini, kita biarkan saja, tapi pastikan default_avatar.png ada di folder 'uploads'.
+
+// LOGIKA BARU: Tentukan foto profil
+if (!empty($user['foto_profil']) && file_exists("uploads/" . $user['foto_profil'])) {
+    // Jika user punya foto dan filenya ada, pakai foto itu
+    $foto_path = "uploads/" . htmlspecialchars($user['foto_profil']);
+} else {
+    // Jika tidak punya foto, pakai avatar inisial dari internet (UI Avatars)
+    // Contoh: User "Budi" akan dapat gambar huruf "B"
+    $foto_path = "https://ui-avatars.com/api/?name=" . urlencode($user['username']) . "&background=random&color=fff&size=150";
 }
 
 ?>
@@ -82,7 +85,7 @@ if ($foto === 'default_avatar.png' && !file_exists($foto_path)) {
     <div class="profile-container">
         <div class="profile-box">
 
-            <img src="<?= $foto_path ?>" alt="Profil" class="profile-img" onerror="this.src='uploads/default_avatar.png'">
+            <img src="<?= $foto_path ?>" alt="Profil" class="profile-img" onerror="this.onerror=null; this.src='../uploads/default_avatar.png';">
             <h2 class="profile-username"><?= htmlspecialchars($user['username']) ?></h2>
             <p class="profile-subtitle">Kelola foto profil Anda</p>
 
